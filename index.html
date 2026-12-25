@@ -728,6 +728,27 @@
       0%,100%{opacity:.28;transform:none}
       50%{opacity:.43;transform:none}
     }
+
+    /* Goals UX spacing & balanced responsive editor, without changing existing priority logic */
+    .goal-pill.goal-open{padding:4px 10px 4px 7px}
+    .goal-pill.goal-open .goal-face{padding:4px 3px 4px 4px;gap:13px;min-width:0}
+    .goal-pill.goal-open .goal-caption{padding-right:7px}
+    .goal-pill.goal-open .goal-actions{margin-right:3px;gap:6px}
+    .goal-form-grid>label{min-width:0}
+    .goal-form-grid input,.goal-form-grid select{width:100%;min-width:0}
+    .goal-aura-field .goal-color-control{display:flex;align-items:center;gap:12px;min-height:42px;
+      border:1px solid rgba(169,189,245,.21);border-radius:11px;background:rgba(255,255,255,.035);padding:4px 10px}
+    .goal-aura-field input[type=color]{width:46px;min-width:46px;height:32px;border-radius:9px;padding:2px;cursor:pointer}
+    .goal-color-hint{font-size:11px;color:#aebde0}
+    .goal-date-fields input{font-variant-numeric:tabular-nums;letter-spacing:.35px}
+    @media(max-width:640px){
+      .goal-pill.goal-open{padding:4px 7px 4px 5px}
+      .goal-pill.goal-open .goal-face{gap:9px;padding:3px 1px 3px 3px}
+      .goal-pill.goal-open .goal-caption{padding-right:3px}
+      .goal-pill.goal-open .goal-actions{gap:5px;margin-right:1px}
+      .goal-aura-field .goal-color-control{gap:7px;padding:4px 7px}
+    }
+    @media(max-width:355px){.goal-form-grid{grid-template-columns:minmax(0,1fr)}}
   </style>
 </head>
 <body>
@@ -892,13 +913,13 @@
     <div class="sheet goal-form-shell">
       <h3 id="goalEditorTitle" style="margin:0 0 12px">Add a goal</h3>
       <form id="goalForm" class="f">
-        <div class="goal-form-grid"><label>Goal title <input id="goalName" required maxlength="90" placeholder="Esh Plants sales" autocomplete="off"></label><label>Emoji <input id="goalEmoji" required maxlength="24" placeholder="🌱" value="🎯" autocomplete="off"></label></div>
+        <div class="goal-form-grid"><label>Goal title <input id="goalName" required maxlength="90" placeholder="Name your goal" autocomplete="off"></label><label>Emoji <input id="goalEmoji" required maxlength="24" placeholder="Add emoji" autocomplete="off"></label></div>
         <div class="goal-form-grid"><label>Year <input id="goalYearInput" type="number" min="2000" max="2100" step="1" required></label><label>Measurement <select id="goalMode"><option value="increase">Increase towards target ↑</option><option value="decrease">Decrease towards target ↓</option></select></label></div>
         <div class="goal-form-grid"><label>Start value <input id="goalStart" type="number" step="any" inputmode="decimal" required value="0"></label><label>Target value <input id="goalTarget" type="number" step="any" inputmode="decimal" required placeholder="25000"></label></div>
         <div class="goal-form-grid"><label>Current value <input id="goalCurrent" type="number" step="any" inputmode="decimal" required value="0"></label><label>Unit (optional) <input id="goalUnit" maxlength="16" placeholder="Rs, kg, %, books" autocomplete="off"></label></div>
-        <div class="goal-form-grid"><label>Unit position <select id="goalUnitPosition"><option value="before">Before number · Rs 25,000</option><option value="after">After number · 93 kg</option></select></label></div>
-        <div class="goal-form-grid"><label>Tracking begins <input id="goalStartDate" type="date"></label><label>Target date (optional) <input id="goalTargetDate" type="date"></label></div>
-        <div class="goal-form-colors"><label class="goal-container-legacy" hidden>Container (disabled) <input id="goalContainerColor" type="color" value="#253e38" disabled></label><label>Aura colour <input id="goalAuraColor" type="color" value="#6ee7b7"></label></div>
+        <div class="goal-form-grid"><label>Unit position <select id="goalUnitPosition"><option value="before">Before number · Rs 25,000</option><option value="after">After number · 93 kg</option></select></label><label class="goal-aura-field">Aura colour <span class="goal-color-control"><input id="goalAuraColor" type="color" value="#6ee7b7" aria-label="Select aura colour"><span class="goal-color-hint">Glow colour</span></span></label></div>
+        <div class="goal-form-grid goal-date-fields"><label>Tracking begins <input id="goalStartDate" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{2}-[0-9]{2}-[0-9]{4}" placeholder="DD-MM-YYYY" title="Enter a date as DD-MM-YYYY, e.g. 01-01-2027" autocomplete="off"></label><label>Target date (optional) <input id="goalTargetDate" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{2}-[0-9]{2}-[0-9]{4}" placeholder="DD-MM-YYYY" title="Enter a date as DD-MM-YYYY, e.g. 31-12-2027" autocomplete="off"></label></div>
+        <div class="goal-form-colors" hidden><label class="goal-container-legacy" hidden>Container (disabled) <input id="goalContainerColor" type="color" value="#253e38" disabled></label></div>
         <p class="goal-hint">For savings or sales, use Increase (0 → 25,000). For weight loss, use Decrease (105 → 93). With a target date, the ring also indicates whether progress is on schedule.</p>
         <div class="goal-action-row"><button type="button" id="goalDelete" class="btn danger" style="margin-right:auto" hidden>Delete goal</button><button type="button" id="goalEditorCancel" class="btn">Cancel</button><button type="submit" class="btn goal-primary">Save goal</button></div>
       </form>
@@ -1372,6 +1393,15 @@
       if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return '';
       const d=new Date(value+'T12:00:00');
       return Number.isFinite(d.getTime())&&[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')===value?value:'';
+    };
+    // Render DD-MM-YYYY for users; continue storing validated ISO dates for old records and cloud sync.
+    const goalDateDisplay=value=>{const iso=goalDate(value);return iso?iso.slice(8,10)+'-'+iso.slice(5,7)+'-'+iso.slice(0,4):'';};
+    const goalDateFromDisplay=value=>{
+      const raw=String(value||'').trim();
+      if(!raw)return '';
+      if(!/^[0-9]{2}-[0-9]{2}-[0-9]{4}$/.test(raw))return null;
+      const iso=raw.slice(6)+'-'+raw.slice(3,5)+'-'+raw.slice(0,2);
+      return goalDate(iso)||null;
     };
     const goalDefaultUnitPosition=unit=>/^(rs\.?|mur|usd|eur|gbp|inr|aud|cad|\$|€|£|₹|₨)$/i.test(String(unit||'').trim())?'before':'after';
     const goalNumber=(value,fallback=0)=>{
@@ -2425,11 +2455,11 @@
             <span class="goal-caption"><span class="goal-title" title="${esc(g.title)}">${esc(g.title)}</span>
               <span class="goal-numbers">${esc(goalValueText(g))} · ${pct}%</span>
               <span class="goal-meter" role="progressbar" aria-label="${esc(g.title)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span></span></span>
-              <span class="goal-progress-text">${esc(status.label)}${g.targetDate?' · '+esc(g.targetDate):''}</span>
+              <span class="goal-progress-text">${esc(status.label)}${g.targetDate?' · '+esc(goalDateDisplay(g.targetDate)):''}</span>
             </span>
           </button>
           <span class="goal-actions" role="group" aria-label="Goal actions for ${esc(g.title)}" ${open?'':'inert'}>
-            <button type="button" class="goal-action-btn" data-goal-action="progress" title="Update progress" aria-label="Update progress for ${esc(g.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" class="goal-action-btn" data-goal-action="progress" title="Update progress" aria-label="Update progress for ${esc(g.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 15.5l4.5-4.5 3.2 2.7L19 7"/><path d="M15.5 7H19v3.5"/></svg></button>
             <button type="button" class="goal-action-btn" data-goal-action="edit" title="Edit goal" aria-label="Edit ${esc(g.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4.8-.9L19 9a2.1 2.1 0 0 0-3-3L5.7 16.2 4 20Z"/></svg></button>
           </span>
         </div>`;
@@ -2440,14 +2470,14 @@
       editingGoalId=g?.id||null;
       goalEditorForm.reset();
       $('#goalEditorTitle').textContent=g?'Edit goal':'Create a goal';
-      $('#goalName').value=g?.title||'';$('#goalEmoji').value=g?.emoji||'🎯';
+      $('#goalName').value=g?.title||'';$('#goalEmoji').value=g?.emoji||'';
       $('#goalYearInput').value=g?.year||selectedGoalYear;$('#goalMode').value=g?.mode||'increase';
       $('#goalStart').value=g?.start??0;$('#goalTarget').value=g?.target??'';
       $('#goalCurrent').value=g?.current??0;$('#goalUnit').value=g?.unit||'';
       $('#goalUnitPosition').value=g?.unitPosition||goalDefaultUnitPosition(g?.unit||'');goalUnitPositionManual=!!g;
       $('#goalDelete').hidden=!g;
-      $('#goalStartDate').value=g?.startDate||new Date().toLocaleDateString('sv-SE');
-      $('#goalTargetDate').value=g?.targetDate||'';
+      $('#goalStartDate').value=goalDateDisplay(g?.startDate||new Date().toLocaleDateString('sv-SE'));
+      $('#goalTargetDate').value=goalDateDisplay(g?.targetDate||'');
       $('#goalContainerColor').value=g?.containerColor||'#253e38';
       $('#goalAuraColor').value=g?.auraColor||'#6ee7b7';
       renderGoals();
@@ -2496,12 +2526,16 @@
 ;
     goalEditorForm.addEventListener('submit',e=>{
       e.preventDefault();
-      const title=$('#goalName').value.trim(),emoji=$('#goalEmoji').value.trim()||'🎯',mode=$('#goalMode').value;
+      const title=$('#goalName').value.trim(),emoji=$('#goalEmoji').value.trim(),mode=$('#goalMode').value;
+      if(!emoji){alert('Please choose an emoji for your goal.');$('#goalEmoji').focus();return;}
       const start=Number($('#goalStart').value),target=Number($('#goalTarget').value),current=Number($('#goalCurrent').value),year=Number($('#goalYearInput').value);
       if(!title||!Number.isInteger(year)||year<2000||year>2100){alert('Enter a goal title and a valid year.');return;}
       if(![start,target,current].every(n=>Number.isFinite(n)&&Math.abs(n)<=1e12)){alert('Please provide valid measurable numbers.');return;}
       if(mode==='increase'?target<=start:target>=start){alert(mode==='increase'?'For Increase, your target must exceed your starting value.':'For Decrease, your target must be below your starting value.');return;}
-      const startDate=$('#goalStartDate').value,targetDate=$('#goalTargetDate').value;
+      const startDateRaw=$('#goalStartDate').value.trim(),targetDateRaw=$('#goalTargetDate').value.trim();
+      const startDate=goalDateFromDisplay(startDateRaw),targetDate=goalDateFromDisplay(targetDateRaw);
+      if(startDate===null){alert('Enter the tracking start date in DD-MM-YYYY format.');$('#goalStartDate').focus();return;}
+      if(targetDate===null){alert('Enter the target date in DD-MM-YYYY format.');$('#goalTargetDate').focus();return;}
       if(targetDate&&(!startDate||targetDate<=startDate)){alert('Set a tracking start date before the target date.');return;}
       const prior=goals.find(x=>x.id===editingGoalId);
       if(!prior&&goals.length>=GOAL_MAX){alert('Chronos supports up to '+GOAL_MAX+' goals.');return;}
@@ -3077,6 +3111,9 @@
         const decreaseGoal={...increaseGoal,id:'g-weight',mode:'decrease',start:105,target:93,current:99};
         console.assert(goalProgress(increaseGoal)===40,'sales 0 to 25k at 10k is 40 percent');
         console.assert(goalProgress(decreaseGoal)===50,'weight 105 to 93 at 99 is 50 percent');
+        console.assert(goalDateDisplay('2027-12-31')==='31-12-2027','goal date display is DD-MM-YYYY');
+        console.assert(goalDateFromDisplay('31-12-2027')==='2027-12-31','entered goal date saves as ISO');
+        console.assert(goalDateFromDisplay('31-02-2027')===null,'invalid goal calendar date rejected');
         console.assert(goalValueText({...increaseGoal,unit:'Rs',unitPosition:'before'})==='Rs 10,000 / Rs 25,000','currency prefix output');
         console.assert(goalValueText({...decreaseGoal,unit:'kg',unitPosition:'after'})==='99 kg / 93 kg','weight suffix output');
         console.assert(goalProgress({...decreaseGoal,current:90})===100,'decrease beyond target is capped at 100');
