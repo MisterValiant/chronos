@@ -676,6 +676,28 @@
     }
     @media(max-width:355px){.goal-form-grid{grid-template-columns:1fr}.goals-heading .section-note{display:none}}
     @media(prefers-reduced-motion:reduce){.goal-pill,.goal-caption,.goal-meter span{transition:none!important}.goal-pill::before{animation:none!important}}
+
+    /* Subtle Super-Saiyan-inspired aura: soft uneven energy, including collapsed circles. */
+    .goals-rail{padding:17px 16px 19px;min-height:98px;gap:14px}
+    .goal-pill{--goal-aura:#6ee7b7;background:rgba(27,38,57,.97);border:1px solid rgba(222,240,255,.19);overflow:visible;box-shadow:0 6px 19px rgba(0,0,0,.30),inset 0 0 0 1px rgba(255,255,255,.04)}
+    .goal-pill::before{inset:-10px;padding:0;z-index:-1;border-radius:inherit;pointer-events:none;-webkit-mask:none;mask:none;-webkit-mask-composite:initial;mask-composite:initial;background:conic-gradient(from 16deg,transparent 0deg,color-mix(in srgb,var(--goal-aura) 75%,transparent) 30deg,transparent 72deg,color-mix(in srgb,var(--goal-aura) 48%,transparent) 111deg,transparent 151deg,color-mix(in srgb,var(--goal-aura) 76%,transparent) 203deg,transparent 241deg,color-mix(in srgb,var(--goal-aura) 58%,transparent) 301deg,transparent 350deg);filter:blur(7px);opacity:.72;animation:goalAuraBreathe 3.5s ease-in-out infinite}
+    .goal-pill::after{content:'';position:absolute;inset:-5px;border-radius:inherit;pointer-events:none;z-index:-1;padding:3px;background:conic-gradient(from -30deg,transparent 0deg,color-mix(in srgb,var(--goal-aura) 92%,transparent) 43deg,transparent 83deg,color-mix(in srgb,var(--goal-aura) 65%,transparent) 137deg,transparent 174deg,color-mix(in srgb,var(--goal-aura) 89%,transparent) 226deg,transparent 275deg,color-mix(in srgb,var(--goal-aura) 74%,transparent) 317deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.9;animation:goalAuraSweep 7s linear infinite;filter:drop-shadow(0 0 5px var(--goal-aura))}
+    @keyframes goalAuraBreathe{0%,100%{transform:scale(.96) rotate(-4deg);opacity:.50}52%{transform:scale(1.055) rotate(4deg);opacity:.86}}
+    .goal-pill.goal-open{width:min(420px,calc(100vw - 43px))}
+    .goal-glyph:before{background:#1c2a3d}
+    .goal-open .goal-caption{max-width:225px;min-width:0;flex:1 1 auto}
+    .goal-caption .goal-title,.goal-progress-text{overflow:hidden;text-overflow:ellipsis}
+    .goal-meter{width:100%;max-width:200px}
+    .goal-actions{display:none;align-items:center;gap:5px;flex:none;margin-right:7px}
+    .goal-open .goal-actions{display:flex}
+    .goal-action-btn{appearance:none;display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;border:1px solid rgba(169,198,230,.25);background:rgba(255,255,255,.075);color:#dceafb;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+    .goal-action-btn:hover{background:rgba(110,231,183,.14);border-color:rgba(110,231,183,.42);transform:translateY(-1px)}
+    .goal-action-btn:focus-visible{outline:2px solid #c5e7ff;outline-offset:2px}
+    .goal-action-btn svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .goal-form-colors{display:flex;gap:12px;align-items:center}
+    .goal-container-legacy[hidden],#goalDelete[hidden]{display:none!important}
+    @media(max-width:640px){.goals-rail{padding:16px 14px 19px;min-height:97px}.goal-pill.goal-open{width:min(408px,calc(100vw - 48px))}.goal-open .goal-caption{max-width:calc(100vw - 177px)}.goal-meter{width:100%;max-width:185px}}
+    @media(prefers-reduced-motion:reduce){.goal-pill::before,.goal-pill::after{animation:none!important}.goal-action-btn{transition:none!important}}
   </style>
 </head>
 <body>
@@ -844,10 +866,11 @@
         <div class="goal-form-grid"><label>Year <input id="goalYearInput" type="number" min="2000" max="2100" step="1" required></label><label>Measurement <select id="goalMode"><option value="increase">Increase towards target ↑</option><option value="decrease">Decrease towards target ↓</option></select></label></div>
         <div class="goal-form-grid"><label>Start value <input id="goalStart" type="number" step="any" inputmode="decimal" required value="0"></label><label>Target value <input id="goalTarget" type="number" step="any" inputmode="decimal" required placeholder="25000"></label></div>
         <div class="goal-form-grid"><label>Current value <input id="goalCurrent" type="number" step="any" inputmode="decimal" required value="0"></label><label>Unit (optional) <input id="goalUnit" maxlength="16" placeholder="Rs, kg, %, books" autocomplete="off"></label></div>
+        <div class="goal-form-grid"><label>Unit position <select id="goalUnitPosition"><option value="before">Before number · Rs 25,000</option><option value="after">After number · 93 kg</option></select></label></div>
         <div class="goal-form-grid"><label>Tracking begins <input id="goalStartDate" type="date"></label><label>Target date (optional) <input id="goalTargetDate" type="date"></label></div>
-        <div class="goal-form-colors"><label>Container <input id="goalContainerColor" type="color" value="#253e38"></label><label>Aura <input id="goalAuraColor" type="color" value="#6ee7b7"></label></div>
+        <div class="goal-form-colors"><label class="goal-container-legacy" hidden>Container (disabled) <input id="goalContainerColor" type="color" value="#253e38" disabled></label><label>Aura colour <input id="goalAuraColor" type="color" value="#6ee7b7"></label></div>
         <p class="goal-hint">For savings or sales, use Increase (0 → 25,000). For weight loss, use Decrease (105 → 93). With a target date, the ring also indicates whether progress is on schedule.</p>
-        <div class="goal-action-row"><button type="button" id="goalEditorCancel" class="btn">Cancel</button><button type="submit" class="btn goal-primary">Save goal</button></div>
+        <div class="goal-action-row"><button type="button" id="goalDelete" class="btn danger" style="margin-right:auto" hidden>Delete goal</button><button type="button" id="goalEditorCancel" class="btn">Cancel</button><button type="submit" class="btn goal-primary">Save goal</button></div>
       </form>
     </div>
   </div>
@@ -1320,6 +1343,7 @@
       const d=new Date(value+'T12:00:00');
       return Number.isFinite(d.getTime())&&[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')===value?value:'';
     };
+    const goalDefaultUnitPosition=unit=>/^(rs\.?|mur|usd|eur|gbp|inr|aud|cad|\$|€|£|₹|₨)$/i.test(String(unit||'').trim())?'before':'after';
     const goalNumber=(value,fallback=0)=>{
       if(value===null||value===undefined||value==='')return fallback;
       const n=Number(value);return Number.isFinite(n)&&Math.abs(n)<=1e12?n:fallback;
@@ -1336,7 +1360,7 @@
         const startDate=goalDate(g?.startDate),targetDate=goalDate(g?.targetDate);
         seen.add(id);
         return {id,title,emoji:String(g?.emoji||'🎯').trim().slice(0,24)||'🎯',year,mode,start,target,current:goalNumber(g?.current,start),
-          unit:String(g?.unit||'').trim().slice(0,16),containerColor:goalColor(g?.containerColor,'#253e38'),auraColor:goalColor(g?.auraColor,'#6ee7b7'),
+          unit:String(g?.unit||'').trim().slice(0,16),unitPosition:['before','after'].includes(g?.unitPosition)?g.unitPosition:goalDefaultUnitPosition(g?.unit),containerColor:goalColor(g?.containerColor,'#253e38'),auraColor:goalColor(g?.auraColor,'#6ee7b7'),
           startDate,targetDate:targetDate&&(!startDate||targetDate>startDate)?targetDate:'',
           createdAt:typeof g?.createdAt==='string'?g.createdAt.slice(0,30):new Date().toISOString(),
           updatedAt:typeof g?.updatedAt==='string'?g.updatedAt.slice(0,30):new Date().toISOString()};
@@ -1346,7 +1370,7 @@
     const today=new Date();const recommendedGoalYear=today.getFullYear()+(today.getMonth()===11?1:0);
     let selectedGoalYear=recommendedGoalYear;
     try{const savedYear=Number(localStorage.getItem(GOALS_YEAR_PREF));if(Number.isInteger(savedYear)&&savedYear>=2000&&savedYear<=2100)selectedGoalYear=savedYear;}catch(_){}
-    let expandedGoalId=null,goalMenuId=null,editingGoalId=null,progressGoalId=null;
+    let expandedGoalId=null,editingGoalId=null,progressGoalId=null,goalUnitPositionManual=false;
     function saveGoals(){goals=sanitizeGoals(goals);storeArray(GOALS_STORAGE,goals);}
     function goalProgress(g){
       const span=g.target-g.start;
@@ -1369,10 +1393,8 @@
     function goalFormatNumber(value){
       return Number(value).toLocaleString(undefined,{maximumFractionDigits:2});
     }
-    function goalValueText(g){
-      const u=g.unit?g.unit+' ':'';
-      return u+goalFormatNumber(g.current)+' / '+u+goalFormatNumber(g.target);
-    }
+    function goalFormatValue(g,value){const unit=String(g.unit||'').trim(),number=goalFormatNumber(value);return !unit?number:(g.unitPosition==='before'?unit+' '+number:number+' '+unit);}
+    function goalValueText(g){return goalFormatValue(g,g.current)+' / '+goalFormatValue(g,g.target);}
     function persistGoals(sound='update'){
       saveGoals();renderGoals();cloudSave(load()??[],true).catch(()=>{});playSound(sound);
     }
@@ -2364,10 +2386,9 @@
       const list=goals.filter(g=>g.year===selectedGoalYear).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
       $('#goalsCount').textContent=list.length+' '+(list.length===1?'goal':'goals');
       if(!list.some(g=>g.id===expandedGoalId))expandedGoalId=null;
-      if(!list.some(g=>g.id===goalMenuId))goalMenuId=null;
       goalsRail.innerHTML=list.length?list.map(g=>{
-        const progress=goalProgress(g),status=goalStatus(g),open=g.id===expandedGoalId,menu=g.id===goalMenuId;
-        const pct=Math.round(progress),style=`--goal-background:${g.containerColor};--goal-aura:${g.auraColor};--goal-accent:${status.color};--goal-progress:${progress.toFixed(2)}%`;
+        const progress=goalProgress(g),status=goalStatus(g),open=g.id===expandedGoalId;
+        const pct=Math.round(progress),style=`--goal-aura:${g.auraColor};--goal-accent:${status.color};--goal-progress:${progress.toFixed(2)}%`;
         return `<div class="goal-pill${open?' goal-open':''}" data-goal-id="${esc(g.id)}" style="${style}" role="listitem">
           <button type="button" class="goal-face" data-goal-action="toggle" aria-label="${esc(g.title)}: ${pct}% complete. ${open?'Collapse':'Expand'} goal" aria-expanded="${open}">
             <span class="goal-glyph" aria-hidden="true"><span class="goal-emoji">${esc(g.emoji)}</span></span>
@@ -2377,12 +2398,10 @@
               <span class="goal-progress-text">${esc(status.label)}${g.targetDate?' · '+esc(g.targetDate):''}</span>
             </span>
           </button>
-          <button type="button" class="goal-dots" data-goal-action="menu" title="Goal options" aria-label="Options for ${esc(g.title)}" aria-expanded="${menu}">⋯</button>
-          <div class="goal-popover" ${menu?'':'hidden'} role="group" aria-label="Actions for ${esc(g.title)}">
-            <button type="button" data-goal-action="progress">✦ <span>Update progress</span></button>
-            <button type="button" data-goal-action="edit">✎ <span>Edit goal</span></button>
-            <button type="button" data-goal-action="delete">× <span>Delete goal</span></button>
-          </div>
+          <span class="goal-actions" role="group" aria-label="Goal actions for ${esc(g.title)}" ${open?'':'inert'}>
+            <button type="button" class="goal-action-btn" data-goal-action="progress" title="Update progress" aria-label="Update progress for ${esc(g.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" class="goal-action-btn" data-goal-action="edit" title="Edit goal" aria-label="Edit ${esc(g.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4.8-.9L19 9a2.1 2.1 0 0 0-3-3L5.7 16.2 4 20Z"/></svg></button>
+          </span>
         </div>`;
       }).join(''):'<p class="goals-empty">No goals for this year yet. Add a milestone to start tracking it.</p>';
     }
@@ -2395,11 +2414,13 @@
       $('#goalYearInput').value=g?.year||selectedGoalYear;$('#goalMode').value=g?.mode||'increase';
       $('#goalStart').value=g?.start??0;$('#goalTarget').value=g?.target??'';
       $('#goalCurrent').value=g?.current??0;$('#goalUnit').value=g?.unit||'';
+      $('#goalUnitPosition').value=g?.unitPosition||goalDefaultUnitPosition(g?.unit||'');goalUnitPositionManual=!!g;
+      $('#goalDelete').hidden=!g;
       $('#goalStartDate').value=g?.startDate||new Date().toLocaleDateString('sv-SE');
       $('#goalTargetDate').value=g?.targetDate||'';
       $('#goalContainerColor').value=g?.containerColor||'#253e38';
       $('#goalAuraColor').value=g?.auraColor||'#6ee7b7';
-      goalMenuId=null;renderGoals();
+      renderGoals();
       goalEditor.classList.add('show');goalEditor.setAttribute('aria-hidden','false');
       setTimeout(()=>$('#goalName').focus(),0);
     }
@@ -2410,14 +2431,14 @@
       $('#goalProgressTitle').textContent=g.emoji+' '+g.title;
       $('#goalProgressHelp').textContent='Update the current value. Target: '+goalValueText({...g,current:g.target});
       $('#goalProgressValue').value=g.current;
-      goalMenuId=null;renderGoals();
+      renderGoals();
       goalProgressEditor.classList.add('show');goalProgressEditor.setAttribute('aria-hidden','false');
       setTimeout(()=>$('#goalProgressValue').focus(),0);
     }
     function closeGoalProgress(){goalProgressEditor.classList.remove('show');goalProgressEditor.setAttribute('aria-hidden','true');progressGoalId=null;}
     $('#goalsAdd').addEventListener('click',()=>openGoalEditor());
     goalsYear.addEventListener('change',()=>{
-      selectedGoalYear=Number(goalsYear.value);expandedGoalId=null;goalMenuId=null;
+      selectedGoalYear=Number(goalsYear.value);expandedGoalId=null;
       try{localStorage.setItem(GOALS_YEAR_PREF,String(selectedGoalYear));}catch(_){}
       renderGoals();
     });
@@ -2427,19 +2448,22 @@
       const id=gEl.dataset.goalId,g=goals.find(x=>x.id===id);if(!g)return;
       const action=button.dataset.goalAction;
       if(action==='toggle'){
-        expandedGoalId=expandedGoalId===id?null:id;goalMenuId=null;renderGoals();
-        if(expandedGoalId)requestAnimationFrame(()=>goalsRail.querySelector(`[data-goal-id="${CSS.escape(id)}"]`)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest',inline:'nearest'}));
-      }else if(action==='menu'){goalMenuId=goalMenuId===id?null:id;renderGoals();}
+        expandedGoalId=expandedGoalId===id?null:id;
+        // Keep the same DOM nodes so the width transition animates smoothly.
+        goalsRail.querySelectorAll('.goal-pill').forEach(p=>{
+          const isOpen=p.dataset.goalId===expandedGoalId;
+          p.classList.toggle('goal-open',isOpen);
+          const face=p.querySelector('.goal-face'),actions=p.querySelector('.goal-actions');
+          if(face){face.setAttribute('aria-expanded',String(isOpen));face.setAttribute('aria-label',face.getAttribute('aria-label').replace(/(?:Collapse|Expand) goal$/,(isOpen?'Collapse':'Expand')+' goal'));}
+          if(actions)actions.inert=!isOpen;
+        });
+        if(expandedGoalId)requestAnimationFrame(()=>goalsRail.querySelector('[data-goal-id="'+CSS.escape(id)+'"]')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'nearest'}));
+      }
       else if(action==='progress')openGoalProgress(id);
       else if(action==='edit')openGoalEditor(id);
-      else if(action==='delete'){
-        if(!confirm(`Delete goal "${g.title}"? This cannot be undone.`))return;
-        goals=goals.filter(x=>x.id!==id);if(expandedGoalId===id)expandedGoalId=null;goalMenuId=null;persistGoals('delete');
-      }
+
     });
-    document.addEventListener('click',e=>{
-      if(goalMenuId&&!e.target.closest('.goal-popover,.goal-dots')){goalMenuId=null;renderGoals();}
-    });
+;
     goalEditorForm.addEventListener('submit',e=>{
       e.preventDefault();
       const title=$('#goalName').value.trim(),emoji=$('#goalEmoji').value.trim()||'🎯',mode=$('#goalMode').value;
@@ -2452,10 +2476,10 @@
       const prior=goals.find(x=>x.id===editingGoalId);
       if(!prior&&goals.length>=GOAL_MAX){alert('Chronos supports up to '+GOAL_MAX+' goals.');return;}
       const now=new Date().toISOString();
-      const next={id:prior?.id||makeId('goal'),title,emoji,year,mode,start,target,current,unit:$('#goalUnit').value.trim(),startDate,targetDate,
-        containerColor:$('#goalContainerColor').value,auraColor:$('#goalAuraColor').value,createdAt:prior?.createdAt||now,updatedAt:now};
+      const next={id:prior?.id||makeId('goal'),title,emoji,year,mode,start,target,current,unit:$('#goalUnit').value.trim(),unitPosition:$('#goalUnitPosition').value,startDate,targetDate,
+        containerColor:prior?.containerColor||'#253e38',auraColor:$('#goalAuraColor').value,createdAt:prior?.createdAt||now,updatedAt:now};
       if(prior)goals=goals.map(g=>g.id===prior.id?next:g);else goals.push(next);
-      selectedGoalYear=year;expandedGoalId=next.id;goalMenuId=null;
+      selectedGoalYear=year;expandedGoalId=next.id;
       try{localStorage.setItem(GOALS_YEAR_PREF,String(year));}catch(_){}
       closeGoalEditor();persistGoals(prior?'update':'create');
     });
@@ -2465,6 +2489,9 @@
       if(input.value===''||!Number.isFinite(value)||Math.abs(value)>1e12){alert('Enter a valid numeric value.');return;}
       g.current=value;g.updatedAt=new Date().toISOString();closeGoalProgress();persistGoals('update');
     });
+    $('#goalUnitPosition').addEventListener('change',()=>{goalUnitPositionManual=true;});
+    $('#goalUnit').addEventListener('input',()=>{if(!goalUnitPositionManual)$('#goalUnitPosition').value=goalDefaultUnitPosition($('#goalUnit').value);});
+    $('#goalDelete').addEventListener('click',()=>{const g=goals.find(x=>x.id===editingGoalId);if(!g||!confirm('Delete goal "'+g.title+'"? This cannot be undone.'))return;goals=goals.filter(x=>x.id!==g.id);if(expandedGoalId===g.id)expandedGoalId=null;closeGoalEditor();persistGoals('delete');});
     $('#goalEditorCancel').addEventListener('click',closeGoalEditor);
     $('#goalProgressCancel').addEventListener('click',closeGoalProgress);
     goalEditor.addEventListener('click',e=>{if(e.target===goalEditor)closeGoalEditor();});
@@ -2473,7 +2500,6 @@
       if(e.key!=='Escape')return;
       if(goalProgressEditor.classList.contains('show'))closeGoalProgress();
       else if(goalEditor.classList.contains('show'))closeGoalEditor();
-      else if(goalMenuId){goalMenuId=null;renderGoals();}
     });
     renderGoals();
     setInterval(()=>{if(!goalEditor.classList.contains('show')&&!goalProgressEditor.classList.contains('show'))renderGoals();},60*60*1000);
@@ -3021,6 +3047,8 @@
         const decreaseGoal={...increaseGoal,id:'g-weight',mode:'decrease',start:105,target:93,current:99};
         console.assert(goalProgress(increaseGoal)===40,'sales 0 to 25k at 10k is 40 percent');
         console.assert(goalProgress(decreaseGoal)===50,'weight 105 to 93 at 99 is 50 percent');
+        console.assert(goalValueText({...increaseGoal,unit:'Rs',unitPosition:'before'})==='Rs 10,000 / Rs 25,000','currency prefix output');
+        console.assert(goalValueText({...decreaseGoal,unit:'kg',unitPosition:'after'})==='99 kg / 93 kg','weight suffix output');
         console.assert(goalProgress({...decreaseGoal,current:90})===100,'decrease beyond target is capped at 100');
         console.assert(goalProgress({...increaseGoal,current:-10})===0,'increase before start is capped at 0');
         console.assert(goalExpectedProgress({...increaseGoal,startDate:'2027-01-01',targetDate:'2027-12-31'},new Date('2027-01-01T12:00:00').getTime())===0,'goals timeline begins at zero');
