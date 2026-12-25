@@ -698,6 +698,36 @@
     .goal-container-legacy[hidden],#goalDelete[hidden]{display:none!important}
     @media(max-width:640px){.goals-rail{padding:16px 14px 19px;min-height:97px}.goal-pill.goal-open{width:min(408px,calc(100vw - 48px))}.goal-open .goal-caption{max-width:calc(100vw - 177px)}.goal-meter{width:100%;max-width:185px}}
     @media(prefers-reduced-motion:reduce){.goal-pill::before,.goal-pill::after{animation:none!important}.goal-action-btn{transition:none!important}}
+
+    /* Ribbon mode: an anchored, breathing halo instead of a rotating oval.
+       Circle mode retains its rotational energy, at a softer intensity. */
+    .goal-pill:not(.goal-open)::after{opacity:.58;filter:drop-shadow(0 0 3px var(--goal-aura))}
+    @keyframes goalAuraBreathe{
+      0%,100%{transform:scale(.96) rotate(-4deg);opacity:.34}
+      52%{transform:scale(1.045) rotate(4deg);opacity:.60}
+    }
+    .goal-pill.goal-open::before{
+      background:radial-gradient(ellipse 24% 115% at 5% 50%,color-mix(in srgb,var(--goal-aura) 52%,transparent),transparent 98%),
+                 radial-gradient(ellipse 24% 115% at 95% 50%,color-mix(in srgb,var(--goal-aura) 52%,transparent),transparent 98%),
+                 linear-gradient(90deg,transparent 9%,color-mix(in srgb,var(--goal-aura) 15%,transparent) 50%,transparent 91%);
+      inset:-8px;filter:blur(9px);animation:goalRibbonBreathe 4.8s ease-in-out infinite;transform:none;
+    }
+    .goal-pill.goal-open::after{
+      background:linear-gradient(90deg,color-mix(in srgb,var(--goal-aura) 54%,transparent),
+                 color-mix(in srgb,var(--goal-aura) 25%,transparent) 24%,
+                 color-mix(in srgb,var(--goal-aura) 35%,transparent) 76%,
+                 color-mix(in srgb,var(--goal-aura) 54%,transparent));
+      opacity:.40;transform:none;animation:goalRibbonEdge 5.4s ease-in-out infinite;
+      filter:drop-shadow(0 0 2px var(--goal-aura));
+    }
+    @keyframes goalRibbonBreathe{
+      0%,100%{opacity:.25;filter:blur(9px);transform:none}
+      50%{opacity:.46;filter:blur(10px);transform:none}
+    }
+    @keyframes goalRibbonEdge{
+      0%,100%{opacity:.28;transform:none}
+      50%{opacity:.43;transform:none}
+    }
   </style>
 </head>
 <body>
