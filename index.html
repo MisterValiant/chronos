@@ -617,7 +617,7 @@
     .goals-year{min-height:35px;padding:7px 12px;border:1px solid rgba(169,189,245,.21);background:rgba(255,255,255,.055);color:#edf4ff;border-radius:999px;font-size:12px;font-weight:650;cursor:pointer}
     .goals-year option{background:#1b2442;color:#e8ecff}
     .goals-add{padding:8px 13px;box-shadow:none;font-size:12px;white-space:nowrap;background:rgba(110,231,183,.075);border-color:rgba(110,231,183,.2)}
-    .goals-rail{display:flex;align-items:center;gap:13px;overflow-x:auto;overflow-y:visible;min-height:77px;padding:6px 5px 10px;scrollbar-width:thin;scrollbar-color:rgba(151,186,220,.34) transparent;overscroll-behavior-x:contain}
+    .goals-rail{display:flex;align-items:center;gap:13px;overflow-x:auto;overflow-y:hidden;min-height:77px;padding:6px 5px 10px;scrollbar-width:thin;scrollbar-color:rgba(151,186,220,.34) transparent;overscroll-behavior-x:contain}
     .goals-rail:has(.goal-popover:not([hidden])){padding-bottom:123px}
     .goals-empty{margin:4px 0 6px;padding:12px 14px;border:1px dashed rgba(149,174,218,.21);border-radius:12px;color:#aebde0;font-size:12px;line-height:1.5}
     .goal-pill{--goal-background:#263d38;--goal-aura:#6ee7b7;--goal-accent:#8ce6c1;--goal-progress:0%;position:relative;display:flex;align-items:center;gap:2px;flex:0 0 auto;width:62px;min-width:62px;height:62px;border-radius:999px;isolation:isolate;background:var(--goal-background);border:1px solid rgba(255,255,255,.13);box-shadow:0 6px 20px rgba(0,0,0,.20),0 0 14px color-mix(in srgb,var(--goal-aura) 13%,transparent);transition:width .48s cubic-bezier(.2,.78,.19,1),box-shadow .25s}
@@ -2571,7 +2571,26 @@
           if(face){face.setAttribute('aria-expanded',String(isOpen));face.setAttribute('aria-label',face.getAttribute('aria-label').replace(/(?:Collapse|Expand) goal$/,(isOpen?'Collapse':'Expand')+' goal'));}
           if(actions)actions.inert=!isOpen;
         });
-        if(expandedGoalId)requestAnimationFrame(()=>goalsRail.querySelector('[data-goal-id="'+CSS.escape(id)+'"]')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'nearest'}));
+        if(expandedGoalId){
+          // Only scroll the goals rail horizontally. scrollIntoView also nudges
+          // vertical ancestors while the pill is growing, causing a brief scrollbar.
+          const pill=goalsRail.querySelector('[data-goal-id="'+CSS.escape(id)+'"]');
+          const revealHorizontally=()=>{
+            if(!pill||!pill.classList.contains('goal-open'))return;
+            const viewport=goalsRail.getBoundingClientRect(),bounds=pill.getBoundingClientRect();
+            const margin=8;
+            const delta=bounds.right>viewport.right-margin
+              ?bounds.right-viewport.right+margin
+              :bounds.left<viewport.left+margin
+                ?bounds.left-viewport.left-margin:0;
+            if(Math.abs(delta)>1)goalsRail.scrollBy({left:delta,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+          };
+          requestAnimationFrame(revealHorizontally);
+          // Re-check the final width without altering the vertical page position.
+          pill?.addEventListener('transitionend',event=>{
+            if(event.target===pill&&event.propertyName==='width')revealHorizontally();
+          },{once:true});
+        }
       }
       else if(action==='progress')openGoalProgress(id);
       else if(action==='edit')openGoalEditor(id);
