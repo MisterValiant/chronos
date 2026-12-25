@@ -608,6 +608,74 @@
     @media(prefers-reduced-motion:reduce){
       #chronosMobileDrawer,#chronosMenuBackdrop,#chronosTodoFloat .chronos-fab-glyph,.chronos-confirm-card{transition:none!important;animation:none!important}
     }
+
+    /* 2027+ Goals Ribbon — self-contained, never changes the deadline or to-do layout. */
+    #goalsSection{margin-top:4px;margin-bottom:19px;min-width:0}
+    .goals-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+    .goals-heading .section-head{flex:1;margin:0;min-width:180px}
+    .goals-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    .goals-year{min-height:35px;padding:7px 12px;border:1px solid rgba(169,189,245,.21);background:rgba(255,255,255,.055);color:#edf4ff;border-radius:999px;font-size:12px;font-weight:650;cursor:pointer}
+    .goals-year option{background:#1b2442;color:#e8ecff}
+    .goals-add{padding:8px 13px;box-shadow:none;font-size:12px;white-space:nowrap;background:rgba(110,231,183,.075);border-color:rgba(110,231,183,.2)}
+    .goals-rail{display:flex;align-items:center;gap:13px;overflow-x:auto;overflow-y:visible;min-height:77px;padding:6px 5px 10px;scrollbar-width:thin;scrollbar-color:rgba(151,186,220,.34) transparent;overscroll-behavior-x:contain}
+    .goals-rail:has(.goal-popover:not([hidden])){padding-bottom:123px}
+    .goals-empty{margin:4px 0 6px;padding:12px 14px;border:1px dashed rgba(149,174,218,.21);border-radius:12px;color:#aebde0;font-size:12px;line-height:1.5}
+    .goal-pill{--goal-background:#263d38;--goal-aura:#6ee7b7;--goal-accent:#8ce6c1;--goal-progress:0%;position:relative;display:flex;align-items:center;gap:2px;flex:0 0 auto;width:62px;min-width:62px;height:62px;border-radius:999px;isolation:isolate;background:var(--goal-background);border:1px solid rgba(255,255,255,.13);box-shadow:0 6px 20px rgba(0,0,0,.20),0 0 14px color-mix(in srgb,var(--goal-aura) 13%,transparent);transition:width .48s cubic-bezier(.2,.78,.19,1),box-shadow .25s}
+    .goal-pill::before{content:'';position:absolute;inset:-3px;border-radius:inherit;padding:2.5px;pointer-events:none;z-index:-1;background:conic-gradient(from 0deg,transparent 0%,color-mix(in srgb,var(--goal-aura) 78%,transparent) 19%,transparent 38%,transparent 55%,color-mix(in srgb,var(--goal-aura) 48%,transparent) 77%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:goalAuraSweep 8s linear infinite}
+    @keyframes goalAuraSweep{to{transform:rotate(360deg)}}
+    .goal-pill.goal-open{width:min(398px,calc(100vw - 43px));box-shadow:0 9px 26px rgba(0,0,0,.26),0 0 21px color-mix(in srgb,var(--goal-aura) 23%,transparent)}
+    .goal-face{appearance:none;display:flex;align-items:center;gap:10px;padding:4px 4px;border:0;background:transparent;color:#f6f8ff;cursor:pointer;min-width:0;flex:1;height:100%;text-align:left;border-radius:999px;position:relative}
+    .goal-face:focus-visible,.goal-dots:focus-visible,.goal-popover button:focus-visible{outline:2px solid #c5e7ff;outline-offset:3px}
+    .goal-glyph{flex:0 0 52px;width:52px;height:52px;border-radius:50%;position:relative;display:grid;place-items:center;background:conic-gradient(var(--goal-accent) 0 var(--goal-progress),rgba(255,255,255,.16) var(--goal-progress) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+    .goal-glyph:before{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--goal-background);box-shadow:inset 0 0 0 1px rgba(255,255,255,.11)}
+    .goal-emoji{position:relative;z-index:1;font-size:25px;line-height:1;font-family:system-ui,sans-serif;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+    .goal-caption{display:flex;flex-direction:column;justify-content:center;gap:5px;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transform:translateX(-5px);transition:max-width .45s cubic-bezier(.2,.78,.19,1),opacity .25s,transform .35s;pointer-events:none}
+    .goal-open .goal-caption{max-width:242px;opacity:1;transform:translateX(0);pointer-events:auto;transition-delay:.08s}
+    .goal-caption .goal-title{font-size:12px;font-weight:750;line-height:1.3;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+    .goal-caption .goal-numbers{font-size:10.5px;color:#d2e1ed;font-variant-numeric:tabular-nums}
+    .goal-meter{height:4px;background:rgba(255,255,255,.16);border-radius:12px;overflow:hidden;width:min(205px,45vw)}
+    .goal-meter span{display:block;height:100%;width:var(--goal-progress);background:var(--goal-accent);border-radius:12px;transition:width .65s cubic-bezier(.16,.76,.2,1),background .3s}
+    .goal-progress-text{font-size:10px;color:#ccdbe8}
+    .goal-dots{appearance:none;display:none;align-items:center;justify-content:center;flex:0 0 29px;height:34px;border:none;background:rgba(255,255,255,.075);color:#e4eefb;border-radius:10px;cursor:pointer;font-size:20px;line-height:1;margin:0 7px 0 -2px}
+    .goal-open .goal-dots{display:inline-flex}
+    .goal-dots:hover{background:rgba(255,255,255,.15)}
+    .goal-popover{position:absolute;z-index:50;top:calc(100% + 8px);right:0;min-width:172px;display:grid;gap:4px;background:#1e2944;border:1px solid rgba(166,196,229,.26);padding:7px;border-radius:13px;box-shadow:0 18px 38px rgba(0,0,0,.5)}
+    .goal-popover[hidden]{display:none}
+    .goal-popover button{display:flex;align-items:center;gap:9px;border:0;background:none;color:#e7eeff;border-radius:8px;padding:9px 10px;text-align:left;font-size:12px;cursor:pointer}
+    .goal-popover button:hover{background:rgba(255,255,255,.09)}
+    .goal-popover button[data-goal-action="delete"]{color:#ffb2bc}
+    .goals-help{font-size:10px;color:#91a4c6;margin:2px 0 0}
+    .goal-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .goal-form-colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .goal-form-colors label{display:flex;align-items:center;gap:8px}
+    .goal-form-colors input[type=color]{width:40px;min-width:40px;height:37px;padding:4px;border-radius:10px;cursor:pointer}
+    .goal-form-shell{max-height:min(90dvh,810px);overflow-y:auto;overscroll-behavior:contain}
+    .goal-form-shell .f{gap:12px}
+    .goal-form-shell label{display:grid;gap:5px}
+    .goal-form-shell .goal-form-colors label{display:flex}
+    .goal-form-shell input[type=number]{font-variant-numeric:tabular-nums}
+    .goal-form-shell .goal-hint{color:#9eafd0;font-size:11px;line-height:1.5;margin:-2px 0 0}
+    .goal-action-row{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:4px}
+    .goal-action-row .btn{min-height:39px}
+    .goal-primary{background:linear-gradient(110deg,#6ee7b7,#93c5fd);color:#09152e;border:0;font-weight:750}
+    .goal-primary:hover{color:#081326}
+    @media(max-width:640px){
+      #goalsSection{margin-top:0;margin-bottom:13px}
+      .goals-heading{gap:8px}
+      .goals-heading .section-head{min-width:0;flex:1 1 110px}
+      .goals-heading .section-note{font-size:10px}
+      .goals-controls{gap:6px}
+      .goals-year{padding:7px 8px}
+      .goals-add{padding:8px 11px}
+      .goals-rail{gap:12px;padding:5px 5px 11px;min-height:76px}
+      .goal-pill.goal-open{width:min(376px,calc(100vw - 48px))}
+      .goal-open .goal-caption{max-width:calc(100vw - 156px)}
+      .goal-meter{width:min(195px,42vw)}
+      .goal-form-grid{gap:9px}
+      .goal-form-shell{width:min(95vw,560px);padding:15px}
+    }
+    @media(max-width:355px){.goal-form-grid{grid-template-columns:1fr}.goals-heading .section-note{display:none}}
+    @media(prefers-reduced-motion:reduce){.goal-pill,.goal-caption,.goal-meter span{transition:none!important}.goal-pill::before{animation:none!important}}
   </style>
 </head>
 <body>
@@ -709,6 +777,16 @@
   </svg></div>
 
   <main>
+
+    <!-- Annual goals are separate from deadline cards, collections and to-do priorities. -->
+    <section id="goalsSection" class="section" aria-labelledby="goalsTitle">
+      <div class="goals-heading">
+        <div class="section-head"><div><h2 id="goalsTitle" class="section-title">Annual goals</h2><p class="section-note">Your milestones at a glance</p></div><span id="goalsCount" class="section-count">0 goals</span></div>
+        <div class="goals-controls"><select id="goalsYear" class="goals-year" aria-label="Choose goal year"></select><button type="button" class="pill goals-add" id="goalsAdd">+ Goal</button></div>
+      </div>
+      <div id="goalsRail" class="goals-rail" role="list" aria-label="Expandable annual goals"></div>
+    </section>
+    <hr class="separator"/>
     <section class="section" aria-labelledby="overviewTitle">
       <div class="section-head"><div><h2 id="overviewTitle" class="section-title">Up next</h2><p class="section-note">Your four nearest active deadlines</p></div><div class="section-actions"><span id="overviewCount" class="section-count">0 deadlines</span><button id="add" class="pill" type="button">+ Add</button></div></div>
       <div id="grid" class="grid" role="list"></div>
@@ -757,6 +835,31 @@
     </div>
   </div>
 
+
+  <div id="goalEditorModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="goalEditorTitle">
+    <div class="sheet goal-form-shell">
+      <h3 id="goalEditorTitle" style="margin:0 0 12px">Add a goal</h3>
+      <form id="goalForm" class="f">
+        <div class="goal-form-grid"><label>Goal title <input id="goalName" required maxlength="90" placeholder="Esh Plants sales" autocomplete="off"></label><label>Emoji <input id="goalEmoji" required maxlength="24" placeholder="🌱" value="🎯" autocomplete="off"></label></div>
+        <div class="goal-form-grid"><label>Year <input id="goalYearInput" type="number" min="2000" max="2100" step="1" required></label><label>Measurement <select id="goalMode"><option value="increase">Increase towards target ↑</option><option value="decrease">Decrease towards target ↓</option></select></label></div>
+        <div class="goal-form-grid"><label>Start value <input id="goalStart" type="number" step="any" inputmode="decimal" required value="0"></label><label>Target value <input id="goalTarget" type="number" step="any" inputmode="decimal" required placeholder="25000"></label></div>
+        <div class="goal-form-grid"><label>Current value <input id="goalCurrent" type="number" step="any" inputmode="decimal" required value="0"></label><label>Unit (optional) <input id="goalUnit" maxlength="16" placeholder="Rs, kg, %, books" autocomplete="off"></label></div>
+        <div class="goal-form-grid"><label>Tracking begins <input id="goalStartDate" type="date"></label><label>Target date (optional) <input id="goalTargetDate" type="date"></label></div>
+        <div class="goal-form-colors"><label>Container <input id="goalContainerColor" type="color" value="#253e38"></label><label>Aura <input id="goalAuraColor" type="color" value="#6ee7b7"></label></div>
+        <p class="goal-hint">For savings or sales, use Increase (0 → 25,000). For weight loss, use Decrease (105 → 93). With a target date, the ring also indicates whether progress is on schedule.</p>
+        <div class="goal-action-row"><button type="button" id="goalEditorCancel" class="btn">Cancel</button><button type="submit" class="btn goal-primary">Save goal</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="goalProgressModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="goalProgressTitle">
+    <div class="sheet" style="width:min(420px,92vw)">
+      <h3 id="goalProgressTitle" style="margin:0 0 9px">Update progress</h3>
+      <p id="goalProgressHelp" class="muted" style="margin:0 0 14px"></p>
+      <form id="goalProgressForm" class="f"><label>Current value <input id="goalProgressValue" type="number" step="any" inputmode="decimal" required></label>
+        <div class="goal-action-row"><button class="btn" id="goalProgressCancel" type="button">Cancel</button><button class="btn goal-primary" type="submit">Update progress</button></div>
+      </form>
+    </div>
+  </div>
   <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="sheet">
       <h3 id="mTitle" style="margin:0 0 8px">Add a deadline</h3>
@@ -1206,6 +1309,74 @@
       storeArray(SAVED_STORAGE,savedItems);
     }
 
+
+    // Annual goals: same dashboard document and local-first fallback as the other lists.
+    // The year filter is a UI preference only. Goals themselves are synced across devices.
+    const GOALS_STORAGE='chronos_goals_v1',GOALS_YEAR_PREF='chronos_goals_year_v1';
+    const GOAL_MAX=60;
+    const goalColor=(value,fallback)=>/^#[0-9a-f]{6}$/i.test(String(value||''))?String(value).toLowerCase():fallback;
+    const goalDate=value=>{
+      if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return '';
+      const d=new Date(value+'T12:00:00');
+      return Number.isFinite(d.getTime())&&[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')===value?value:'';
+    };
+    const goalNumber=(value,fallback=0)=>{
+      if(value===null||value===undefined||value==='')return fallback;
+      const n=Number(value);return Number.isFinite(n)&&Math.abs(n)<=1e12?n:fallback;
+    };
+    function sanitizeGoals(list){
+      if(!Array.isArray(list))return [];
+      const seen=new Set();
+      return list.slice(0,GOAL_MAX).map(g=>{
+        const id=String(g?.id??'').slice(0,100),title=String(g?.title??'').trim().slice(0,90);
+        if(!id||!title||seen.has(id))return null;
+        const mode=g?.mode==='decrease'?'decrease':'increase',start=goalNumber(g?.start),target=goalNumber(g?.target,NaN);
+        if(!Number.isFinite(target)||(mode==='increase'?target<=start:target>=start))return null;
+        const year=Math.trunc(goalNumber(g?.year));if(year<2000||year>2100)return null;
+        const startDate=goalDate(g?.startDate),targetDate=goalDate(g?.targetDate);
+        seen.add(id);
+        return {id,title,emoji:String(g?.emoji||'🎯').trim().slice(0,24)||'🎯',year,mode,start,target,current:goalNumber(g?.current,start),
+          unit:String(g?.unit||'').trim().slice(0,16),containerColor:goalColor(g?.containerColor,'#253e38'),auraColor:goalColor(g?.auraColor,'#6ee7b7'),
+          startDate,targetDate:targetDate&&(!startDate||targetDate>startDate)?targetDate:'',
+          createdAt:typeof g?.createdAt==='string'?g.createdAt.slice(0,30):new Date().toISOString(),
+          updatedAt:typeof g?.updatedAt==='string'?g.updatedAt.slice(0,30):new Date().toISOString()};
+      }).filter(Boolean);
+    }
+    let goals=readArray(GOALS_STORAGE,sanitizeGoals);
+    const today=new Date();const recommendedGoalYear=today.getFullYear()+(today.getMonth()===11?1:0);
+    let selectedGoalYear=recommendedGoalYear;
+    try{const savedYear=Number(localStorage.getItem(GOALS_YEAR_PREF));if(Number.isInteger(savedYear)&&savedYear>=2000&&savedYear<=2100)selectedGoalYear=savedYear;}catch(_){}
+    let expandedGoalId=null,goalMenuId=null,editingGoalId=null,progressGoalId=null;
+    function saveGoals(){goals=sanitizeGoals(goals);storeArray(GOALS_STORAGE,goals);}
+    function goalProgress(g){
+      const span=g.target-g.start;
+      return span===0?0:Math.max(0,Math.min(100,((g.current-g.start)/span)*100));
+    }
+    function goalExpectedProgress(g,now=Date.now()){
+      if(!g.startDate||!g.targetDate)return null;
+      const start=new Date(g.startDate+'T12:00:00').getTime(),end=new Date(g.targetDate+'T12:00:00').getTime();
+      if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return null;
+      return Math.max(0,Math.min(100,((now-start)/(end-start))*100));
+    }
+    function goalStatus(g,now=Date.now()){
+      const actual=goalProgress(g),expected=goalExpectedProgress(g,now);
+      if(actual>=100)return {color:'#6ee7b7',label:'Achieved'};
+      if(expected===null)return {color:'#93c5fd',label:'In progress'};
+      if(actual<expected-20)return {color:'#fb7185',label:'Needs attention'};
+      if(actual<expected-8)return {color:'#f6c05c',label:'Slightly behind'};
+      return {color:'#6ee7b7',label:'On track'};
+    }
+    function goalFormatNumber(value){
+      return Number(value).toLocaleString(undefined,{maximumFractionDigits:2});
+    }
+    function goalValueText(g){
+      const u=g.unit?g.unit+' ':'';
+      return u+goalFormatNumber(g.current)+' / '+u+goalFormatNumber(g.target);
+    }
+    function persistGoals(sound='update'){
+      saveGoals();renderGoals();cloudSave(load()??[],true).catch(()=>{});playSound(sound);
+    }
+
     // To-dos are entirely independent of deadline groups and collection folders.
     // Keep stable IDs and timestamps so tasks can be reordered and audited safely.
     const isoStamp = value => {
@@ -1635,7 +1806,7 @@
         const payload = {
           items: safe, groups: sanitizeGroups(groups),
           collections: sanitizeCollections(collections), savedItems: sanitizeSavedItems(savedItems),
-          todos: cleanTodos(todos)
+          todos: cleanTodos(todos), goals: sanitizeGoals(goals)
         };
         const userId = u.uid;
         const write = pendingCloudWrite.catch(()=>{}).then(async()=>{
@@ -2177,6 +2348,136 @@
     });
     renderCollections();
 
+
+    // ===== Annual goals ribbon =====
+    const goalsRail=$('#goalsRail'),goalsYear=$('#goalsYear'),goalEditor=$('#goalEditorModal'),goalProgressEditor=$('#goalProgressModal');
+    const goalEditorForm=$('#goalForm'),goalProgressForm=$('#goalProgressForm');
+    function renderGoalYearPicker(){
+      const years=new Set(goals.map(g=>g.year));
+      for(let y=selectedGoalYear-2;y<=selectedGoalYear+3;y++)if(y>=2000&&y<=2100)years.add(y);
+      years.add(selectedGoalYear);
+      goalsYear.innerHTML=[...years].sort((a,b)=>a-b).map(y=>`<option value="${y}" ${selectedGoalYear===y?'selected':''}>${y}</option>`).join('');
+      $('#goalsTitle').textContent=selectedGoalYear+' Goals';
+    }
+    function renderGoals(){
+      renderGoalYearPicker();
+      const list=goals.filter(g=>g.year===selectedGoalYear).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
+      $('#goalsCount').textContent=list.length+' '+(list.length===1?'goal':'goals');
+      if(!list.some(g=>g.id===expandedGoalId))expandedGoalId=null;
+      if(!list.some(g=>g.id===goalMenuId))goalMenuId=null;
+      goalsRail.innerHTML=list.length?list.map(g=>{
+        const progress=goalProgress(g),status=goalStatus(g),open=g.id===expandedGoalId,menu=g.id===goalMenuId;
+        const pct=Math.round(progress),style=`--goal-background:${g.containerColor};--goal-aura:${g.auraColor};--goal-accent:${status.color};--goal-progress:${progress.toFixed(2)}%`;
+        return `<div class="goal-pill${open?' goal-open':''}" data-goal-id="${esc(g.id)}" style="${style}" role="listitem">
+          <button type="button" class="goal-face" data-goal-action="toggle" aria-label="${esc(g.title)}: ${pct}% complete. ${open?'Collapse':'Expand'} goal" aria-expanded="${open}">
+            <span class="goal-glyph" aria-hidden="true"><span class="goal-emoji">${esc(g.emoji)}</span></span>
+            <span class="goal-caption"><span class="goal-title" title="${esc(g.title)}">${esc(g.title)}</span>
+              <span class="goal-numbers">${esc(goalValueText(g))} · ${pct}%</span>
+              <span class="goal-meter" role="progressbar" aria-label="${esc(g.title)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span></span></span>
+              <span class="goal-progress-text">${esc(status.label)}${g.targetDate?' · '+esc(g.targetDate):''}</span>
+            </span>
+          </button>
+          <button type="button" class="goal-dots" data-goal-action="menu" title="Goal options" aria-label="Options for ${esc(g.title)}" aria-expanded="${menu}">⋯</button>
+          <div class="goal-popover" ${menu?'':'hidden'} role="group" aria-label="Actions for ${esc(g.title)}">
+            <button type="button" data-goal-action="progress">✦ <span>Update progress</span></button>
+            <button type="button" data-goal-action="edit">✎ <span>Edit goal</span></button>
+            <button type="button" data-goal-action="delete">× <span>Delete goal</span></button>
+          </div>
+        </div>`;
+      }).join(''):'<p class="goals-empty">No goals for this year yet. Add a milestone to start tracking it.</p>';
+    }
+    function openGoalEditor(id=null){
+      const g=goals.find(x=>x.id===id);
+      editingGoalId=g?.id||null;
+      goalEditorForm.reset();
+      $('#goalEditorTitle').textContent=g?'Edit goal':'Create a goal';
+      $('#goalName').value=g?.title||'';$('#goalEmoji').value=g?.emoji||'🎯';
+      $('#goalYearInput').value=g?.year||selectedGoalYear;$('#goalMode').value=g?.mode||'increase';
+      $('#goalStart').value=g?.start??0;$('#goalTarget').value=g?.target??'';
+      $('#goalCurrent').value=g?.current??0;$('#goalUnit').value=g?.unit||'';
+      $('#goalStartDate').value=g?.startDate||new Date().toLocaleDateString('sv-SE');
+      $('#goalTargetDate').value=g?.targetDate||'';
+      $('#goalContainerColor').value=g?.containerColor||'#253e38';
+      $('#goalAuraColor').value=g?.auraColor||'#6ee7b7';
+      goalMenuId=null;renderGoals();
+      goalEditor.classList.add('show');goalEditor.setAttribute('aria-hidden','false');
+      setTimeout(()=>$('#goalName').focus(),0);
+    }
+    function closeGoalEditor(){goalEditor.classList.remove('show');goalEditor.setAttribute('aria-hidden','true');editingGoalId=null;}
+    function openGoalProgress(id){
+      const g=goals.find(x=>x.id===id);if(!g)return;
+      progressGoalId=id;
+      $('#goalProgressTitle').textContent=g.emoji+' '+g.title;
+      $('#goalProgressHelp').textContent='Update the current value. Target: '+goalValueText({...g,current:g.target});
+      $('#goalProgressValue').value=g.current;
+      goalMenuId=null;renderGoals();
+      goalProgressEditor.classList.add('show');goalProgressEditor.setAttribute('aria-hidden','false');
+      setTimeout(()=>$('#goalProgressValue').focus(),0);
+    }
+    function closeGoalProgress(){goalProgressEditor.classList.remove('show');goalProgressEditor.setAttribute('aria-hidden','true');progressGoalId=null;}
+    $('#goalsAdd').addEventListener('click',()=>openGoalEditor());
+    goalsYear.addEventListener('change',()=>{
+      selectedGoalYear=Number(goalsYear.value);expandedGoalId=null;goalMenuId=null;
+      try{localStorage.setItem(GOALS_YEAR_PREF,String(selectedGoalYear));}catch(_){}
+      renderGoals();
+    });
+    goalsRail.addEventListener('click',e=>{
+      const button=e.target.closest('button[data-goal-action]');if(!button)return;
+      const gEl=button.closest('[data-goal-id]');if(!gEl)return;
+      const id=gEl.dataset.goalId,g=goals.find(x=>x.id===id);if(!g)return;
+      const action=button.dataset.goalAction;
+      if(action==='toggle'){
+        expandedGoalId=expandedGoalId===id?null:id;goalMenuId=null;renderGoals();
+        if(expandedGoalId)requestAnimationFrame(()=>goalsRail.querySelector(`[data-goal-id="${CSS.escape(id)}"]`)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest',inline:'nearest'}));
+      }else if(action==='menu'){goalMenuId=goalMenuId===id?null:id;renderGoals();}
+      else if(action==='progress')openGoalProgress(id);
+      else if(action==='edit')openGoalEditor(id);
+      else if(action==='delete'){
+        if(!confirm(`Delete goal "${g.title}"? This cannot be undone.`))return;
+        goals=goals.filter(x=>x.id!==id);if(expandedGoalId===id)expandedGoalId=null;goalMenuId=null;persistGoals('delete');
+      }
+    });
+    document.addEventListener('click',e=>{
+      if(goalMenuId&&!e.target.closest('.goal-popover,.goal-dots')){goalMenuId=null;renderGoals();}
+    });
+    goalEditorForm.addEventListener('submit',e=>{
+      e.preventDefault();
+      const title=$('#goalName').value.trim(),emoji=$('#goalEmoji').value.trim()||'🎯',mode=$('#goalMode').value;
+      const start=Number($('#goalStart').value),target=Number($('#goalTarget').value),current=Number($('#goalCurrent').value),year=Number($('#goalYearInput').value);
+      if(!title||!Number.isInteger(year)||year<2000||year>2100){alert('Enter a goal title and a valid year.');return;}
+      if(![start,target,current].every(n=>Number.isFinite(n)&&Math.abs(n)<=1e12)){alert('Please provide valid measurable numbers.');return;}
+      if(mode==='increase'?target<=start:target>=start){alert(mode==='increase'?'For Increase, your target must exceed your starting value.':'For Decrease, your target must be below your starting value.');return;}
+      const startDate=$('#goalStartDate').value,targetDate=$('#goalTargetDate').value;
+      if(targetDate&&(!startDate||targetDate<=startDate)){alert('Set a tracking start date before the target date.');return;}
+      const prior=goals.find(x=>x.id===editingGoalId);
+      if(!prior&&goals.length>=GOAL_MAX){alert('Chronos supports up to '+GOAL_MAX+' goals.');return;}
+      const now=new Date().toISOString();
+      const next={id:prior?.id||makeId('goal'),title,emoji,year,mode,start,target,current,unit:$('#goalUnit').value.trim(),startDate,targetDate,
+        containerColor:$('#goalContainerColor').value,auraColor:$('#goalAuraColor').value,createdAt:prior?.createdAt||now,updatedAt:now};
+      if(prior)goals=goals.map(g=>g.id===prior.id?next:g);else goals.push(next);
+      selectedGoalYear=year;expandedGoalId=next.id;goalMenuId=null;
+      try{localStorage.setItem(GOALS_YEAR_PREF,String(year));}catch(_){}
+      closeGoalEditor();persistGoals(prior?'update':'create');
+    });
+    goalProgressForm.addEventListener('submit',e=>{
+      e.preventDefault();const g=goals.find(x=>x.id===progressGoalId);if(!g)return;
+      const input=$('#goalProgressValue'),value=Number(input.value);
+      if(input.value===''||!Number.isFinite(value)||Math.abs(value)>1e12){alert('Enter a valid numeric value.');return;}
+      g.current=value;g.updatedAt=new Date().toISOString();closeGoalProgress();persistGoals('update');
+    });
+    $('#goalEditorCancel').addEventListener('click',closeGoalEditor);
+    $('#goalProgressCancel').addEventListener('click',closeGoalProgress);
+    goalEditor.addEventListener('click',e=>{if(e.target===goalEditor)closeGoalEditor();});
+    goalProgressEditor.addEventListener('click',e=>{if(e.target===goalProgressEditor)closeGoalProgress();});
+    window.addEventListener('keydown',e=>{
+      if(e.key!=='Escape')return;
+      if(goalProgressEditor.classList.contains('show'))closeGoalProgress();
+      else if(goalEditor.classList.contains('show'))closeGoalEditor();
+      else if(goalMenuId){goalMenuId=null;renderGoals();}
+    });
+    renderGoals();
+    setInterval(()=>{if(!goalEditor.classList.contains('show')&&!goalProgressEditor.classList.contains('show'))renderGoals();},60*60*1000);
+
     // ===== Checklist interface =====
     const todoRail=$('#todoRail'), todoManagerModal=$('#todoManagerModal'), todoEditModal=$('#todoEditModal');
     let editingTodoId=null, todoTab='active';
@@ -2714,6 +3015,19 @@
         console.assert(new Set(tagSamples.values()).size===3,'different labels get distinct accents');
         console.assert(oldCompleted({completed:true,completedAt:'2026-06-01T00:00:00Z'},Date.parse('2026-10-14'))===true,'older completed entries expire');
         console.assert(oldCompleted({completed:true,completedAt:'2026-10-01T00:00:00Z'},Date.parse('2026-10-14'))===false,'recent completions retained');
+
+        // Goals: positive and negative progress, unclamped values, date-aware status, sanitization.
+        const increaseGoal={id:'g-sales',title:'Sales',emoji:'🌱',year:2027,mode:'increase',start:0,target:25000,current:10000};
+        const decreaseGoal={...increaseGoal,id:'g-weight',mode:'decrease',start:105,target:93,current:99};
+        console.assert(goalProgress(increaseGoal)===40,'sales 0 to 25k at 10k is 40 percent');
+        console.assert(goalProgress(decreaseGoal)===50,'weight 105 to 93 at 99 is 50 percent');
+        console.assert(goalProgress({...decreaseGoal,current:90})===100,'decrease beyond target is capped at 100');
+        console.assert(goalProgress({...increaseGoal,current:-10})===0,'increase before start is capped at 0');
+        console.assert(goalExpectedProgress({...increaseGoal,startDate:'2027-01-01',targetDate:'2027-12-31'},new Date('2027-01-01T12:00:00').getTime())===0,'goals timeline begins at zero');
+        console.assert(goalExpectedProgress(increaseGoal)===null,'goals without deadlines do not claim overdue status');
+        console.assert(sanitizeGoals([increaseGoal,decreaseGoal]).length===2,'both goal modes survive sanitization');
+        console.assert(sanitizeGoals([{...increaseGoal,title:'<scr'+'ipt>alert(1)</scr'+'ipt>',auraColor:'red'}])[0].auraColor==='#6ee7b7','unsafe colours use palette fallback');
+        console.assert(sanitizeGoals([{...increaseGoal,target:0}]).length===0,'degenerate goal targets rejected');
         // Collections are a separate data model and must never affect deadline data.
         console.assert(sanitizeCollections([{id:'c1',name:'Journals',icon:'journal',color:GROUP_COLORS[1]}]).length===1,'collection sanitization');
         console.assert(sanitizeCollections([{id:'c1',name:'One'},{id:'c1',name:'Duplicate'}]).length===1,'collection IDs unique');
@@ -2771,6 +3085,9 @@
                     savedItems=sanitizeSavedItems(cloud.savedItems);
                     storeArray(SAVED_STORAGE,savedItems);
                 }else if(savedItems.length){needsUpgrade=true;}
+                if(Array.isArray(cloud.goals)){
+                    goals=sanitizeGoals(cloud.goals);saveGoals();
+                }else if(goals.length){needsUpgrade=true;}
                 if(Array.isArray(cloud.todos)){
                     todos=cleanTodos(cloud.todos);
                     if(upgradeLegacyTodoOrder())needsUpgrade=true;
@@ -2789,6 +3106,7 @@
             render();
             renderCollections();
             renderTodos();
+            renderGoals();
             updateSyncUI();
 
         } catch (e) {
