@@ -749,6 +749,60 @@
       .goal-aura-field .goal-color-control{gap:7px;padding:4px 7px}
     }
     @media(max-width:355px){.goal-form-grid{grid-template-columns:minmax(0,1fr)}}
+
+    /* Goals ribbon proportion fix: text stays inside the frame, not against the glow. */
+    .goals-heading .section-head{min-width:0}
+    .goals-controls{align-items:center;flex-wrap:nowrap}
+    .goals-controls #goalsCount{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:1.25;white-space:nowrap}
+    .goal-pill{transition:width .48s cubic-bezier(.2,.78,.19,1),height .43s cubic-bezier(.2,.78,.19,1),box-shadow .25s}
+    .goal-pill.goal-open{
+      width:min(364px,100%);max-width:100%;height:86px;
+      padding:9px 12px 9px 8px;gap:7px;
+      align-items:center;
+    }
+    .goal-pill.goal-open .goal-face{
+      display:flex;align-items:center;flex:1 1 0;min-width:0;height:100%;
+      gap:11px;padding:0;margin:0;
+    }
+    .goal-pill.goal-open .goal-glyph{flex:0 0 52px}
+    .goal-pill.goal-open .goal-caption{
+      flex:1 1 0;min-width:0;max-width:none;
+      padding:0 5px 0 0;gap:5px;justify-content:center;
+    }
+    .goal-pill.goal-open .goal-title{max-width:100%;font-size:12px;line-height:1.25;white-space:nowrap}
+    .goal-pill.goal-open .goal-numbers{line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .goal-pill.goal-open .goal-progress-text{line-height:1.35;white-space:nowrap}
+    .goal-pill.goal-open .goal-meter{max-width:100%;width:100%;flex:none}
+    .goal-pill.goal-open .goal-actions{margin:0;gap:6px;align-self:center;flex:none}
+    @media(max-width:640px){
+      .goals-heading{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+      .goals-heading .section-head{width:100%;flex:0 0 auto;min-width:0;align-items:center}
+      .goals-controls{display:flex;width:100%;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:nowrap}
+      .goals-controls #goalsCount{margin-right:auto;align-self:center}
+      .goals-controls .goals-year,.goals-controls .goals-add{flex:0 0 auto}
+      .goals-rail{padding:15px 11px 20px;gap:12px;min-height:98px;scrollbar-width:none}
+      .goals-rail::-webkit-scrollbar{display:none}
+      .goal-pill.goal-open{width:min(336px,100%);max-width:100%;height:86px;padding:9px 9px 9px 7px;gap:5px}
+      .goal-pill.goal-open .goal-face{gap:9px;padding:0}
+      .goal-pill.goal-open .goal-caption{max-width:none;min-width:0;padding:0 3px 0 0;gap:4px}
+      .goal-pill.goal-open .goal-glyph{flex:0 0 46px;width:46px;height:46px}
+      .goal-pill.goal-open .goal-emoji{font-size:23px}
+      .goal-pill.goal-open .goal-actions{gap:5px;margin:0}
+      .goal-pill.goal-open .goal-action-btn{width:30px;height:32px}
+    }
+    @media(max-width:355px){
+      .goals-controls{gap:6px}
+      .goals-controls #goalsCount{font-size:10px;padding:4px 7px}
+      .goals-controls .goals-year{padding:7px 7px}
+      .goals-controls .goals-add{padding:8px 9px}
+      .goal-pill.goal-open{height:84px;padding:8px 8px 8px 6px;gap:4px}
+      .goal-pill.goal-open .goal-glyph{flex-basis:43px;width:43px;height:43px}
+      .goal-pill.goal-open .goal-face{gap:6px}
+      .goal-pill.goal-open .goal-caption{gap:3px;padding-right:1px}
+      .goal-pill.goal-open .goal-numbers{font-size:10px}
+      .goal-pill.goal-open .goal-action-btn{width:29px;height:30px}
+      .goal-pill.goal-open .goal-actions{gap:4px}
+    }
   </style>
 </head>
 <body>
@@ -854,8 +908,8 @@
     <!-- Annual goals are separate from deadline cards, collections and to-do priorities. -->
     <section id="goalsSection" class="section" aria-labelledby="goalsTitle">
       <div class="goals-heading">
-        <div class="section-head"><div><h2 id="goalsTitle" class="section-title">Annual goals</h2><p class="section-note">Your milestones at a glance</p></div><span id="goalsCount" class="section-count">0 goals</span></div>
-        <div class="goals-controls"><select id="goalsYear" class="goals-year" aria-label="Choose goal year"></select><button type="button" class="pill goals-add" id="goalsAdd">+ Goal</button></div>
+        <div class="section-head"><div><h2 id="goalsTitle" class="section-title">Annual goals</h2><p class="section-note">Your milestones at a glance</p></div></div>
+        <div class="goals-controls"><span id="goalsCount" class="section-count" aria-live="polite">0 goals</span><select id="goalsYear" class="goals-year" aria-label="Choose goal year"></select><button type="button" class="pill goals-add" id="goalsAdd">+ Goal</button></div>
       </div>
       <div id="goalsRail" class="goals-rail" role="list" aria-label="Expandable annual goals"></div>
     </section>
