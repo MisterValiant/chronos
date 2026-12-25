@@ -2587,9 +2587,12 @@
           };
           requestAnimationFrame(revealHorizontally);
           // Re-check the final width without altering the vertical page position.
-          pill?.addEventListener('transitionend',event=>{
-            if(event.target===pill&&event.propertyName==='width')revealHorizontally();
-          },{once:true});
+          const onWidthTransitionEnd=event=>{
+            if(event.target!==pill||event.propertyName!=='width')return;
+            pill.removeEventListener('transitionend',onWidthTransitionEnd);
+            revealHorizontally();
+          };
+          pill?.addEventListener('transitionend',onWidthTransitionEnd);
         }
       }
       else if(action==='progress')openGoalProgress(id);
