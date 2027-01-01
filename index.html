@@ -803,6 +803,49 @@
       .goal-pill.goal-open .goal-action-btn{width:29px;height:30px}
       .goal-pill.goal-open .goal-actions{gap:4px}
     }
+
+    /* Permanent elapsed-days indicator: not a goal and never editable. */
+    .goal-year-disc{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+      flex:0 0 62px;width:62px;height:62px;border-radius:50%;color:#f2f4fa;
+      background:radial-gradient(circle at 45% 35%,#394455,#202938 74%);
+      border:1px solid rgba(225,232,240,.34);
+      box-shadow:inset 0 0 0 3px rgba(225,232,240,.055),0 4px 13px rgba(0,0,0,.2);
+      user-select:none;cursor:default}
+    .goal-year-disc:before,.goal-year-disc:after{content:'';position:absolute;pointer-events:none;border-radius:50%;z-index:-1}
+    .goal-year-disc:before{inset:-9px;background:conic-gradient(from 35deg,transparent 0 22deg,rgba(228,234,244,.26) 45deg,transparent 95deg,rgba(205,215,229,.23) 185deg,transparent 245deg,rgba(232,238,247,.21) 298deg,transparent 350deg);filter:blur(5px);opacity:.6;animation:goalYearAura 9s ease-in-out infinite}
+    .goal-year-disc:after{inset:-4px;border:1px solid rgba(222,231,241,.28);box-shadow:0 0 8px rgba(236,240,249,.14)}
+    .goal-year-disc .goal-year-numbers{font-size:11.5px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 7px #19202e}
+    @keyframes goalYearAura{0%,100%{opacity:.42;transform:scale(.98)}55%{opacity:.65;transform:scale(1.035)}}
+    /* Done today: adaptive chips, no completion priority, wrapping by available space. */
+    .todo-today-wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin:10px 0 0;padding:3px 1px 8px;min-width:0}
+    .todo-today-wrap[hidden]{display:none!important}
+    .todo-today-caption{display:flex;align-items:center;min-height:38px;font-size:11px;font-weight:700;letter-spacing:.15px;color:#9bb6a9;margin:0 4px 0 0;flex:0 0 auto}
+    .todo-today-chip{position:relative;display:flex;align-items:center;flex:0 0 auto;
+      width:max-content;max-width:100%;min-height:39px;gap:5px;padding:4px 6px 4px 10px;
+      border:1px solid rgba(127,203,177,.26);border-radius:11px;
+      background:linear-gradient(145deg,rgba(60,112,98,.17),rgba(28,43,61,.83));
+      color:#c3dacd;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+      overflow:hidden;interpolate-size:allow-keywords;
+      transition:width .32s cubic-bezier(.2,.75,.2,1),background .24s ease,border-color .24s ease}
+    .todo-today-chip.is-open{width:min(344px,100%);align-items:stretch;flex-direction:column;gap:8px;padding:10px 11px 9px}
+    .todo-today-head{display:flex;align-items:center;gap:7px;min-width:0;width:100%}
+    .todo-today-mark{display:grid;place-items:center;flex:0 0 17px;width:17px;height:17px;border-radius:5px;background:rgba(110,231,183,.18);color:#90dbb8;font-size:11px;font-weight:800}
+    .todo-today-title{font-size:12px;font-weight:600;text-decoration:line-through;text-decoration-thickness:1.2px;text-decoration-color:rgba(205,224,215,.65);line-height:1.35;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:min(32ch,calc(100vw - 115px))}
+    .todo-today-chip.is-open .todo-today-title{max-width:none;flex:1}
+    .todo-today-toggle{display:grid;place-items:center;border:1px solid rgba(176,212,203,.21);border-radius:8px;background:rgba(255,255,255,.06);color:#c9e0d3;width:29px;height:29px;flex:0 0 29px;padding:5px;cursor:pointer;margin-left:auto}
+    .todo-today-toggle:hover{background:rgba(110,231,183,.13)}
+    .todo-today-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .todo-today-expanded{display:none;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding-top:8px;border-top:1px solid rgba(189,219,203,.15)}
+    .todo-today-chip.is-open .todo-today-expanded{display:flex}
+    .todo-today-expanded .todo-icon-btn{width:33px;height:33px;border-radius:9px;background:rgba(255,255,255,.055);border:1px solid rgba(169,205,190,.16)}
+    .todo-today-expanded .todo-unpin-btn{width:31px;height:32px}
+    .todo-today-detail{display:none;margin-right:auto;font-size:10px;color:#a8bbaf}
+    .todo-today-chip.is-open .todo-today-detail{display:inline}
+    .todo-today-toggle:focus-visible,.todo-today-expanded button:focus-visible{outline:2px solid #9fe9c9;outline-offset:2px}
+    @media(max-width:640px){.todo-today-wrap{gap:9px;margin-top:9px}.todo-today-chip.is-open{width:min(345px,100%)}.todo-today-caption{flex-basis:100%;min-height:auto;margin:0 0 -3px}}
+    @media(max-width:355px){.todo-today-chip.is-open{width:100%}.todo-today-expanded .todo-icon-btn{width:30px;height:32px}}
+    @media(prefers-reduced-motion:reduce){.goal-year-disc:before{animation:none}.todo-today-chip{transition:none}}
   </style>
 </head>
 <body>
@@ -925,6 +968,7 @@
         <div class="todo-controls"><button class="pill todo-reset-inline" id="todoResetRail" type="button" title="Return to automatic age order" hidden>Reset order</button><button class="pill" id="todoAdd" type="button">+ To-do</button><button class="pill" id="todoViewAll" type="button">View all &amp; history</button></div>
       </div>
       <div class="todo-rail" id="todoRail" role="list" aria-label="Priority to-dos, scroll horizontally"></div>
+      <div class="todo-today-wrap" id="todoCompletedToday" role="list" aria-label="To-dos completed today" hidden></div>
     </section>
     <hr class="separator"/>
     <div class="section-head"><div><h2 class="section-title">Your groups</h2><p class="section-note">Collapsed by default — expand a group when you need its deadlines</p></div><div class="section-actions"><label class="pill group-hide-toggle"><input type="checkbox" id="hideDone" checked>Hide completed</label><button id="addGroup" class="pill" type="button">+ Group</button></div></div>
@@ -2495,12 +2539,22 @@
       goalsYear.innerHTML=[...years].sort((a,b)=>a-b).map(y=>`<option value="${y}" ${selectedGoalYear===y?'selected':''}>${y}</option>`).join('');
       $('#goalsTitle').textContent=selectedGoalYear+' Goals';
     }
+    function goalYearDays(year,now=new Date()){
+      // Compare local calendar dates, but use UTC arithmetic to ignore DST.
+      const total=(Date.UTC(year+1,0,1)-Date.UTC(year,0,1))/864e5;
+      const currentYear=now.getFullYear();
+      const passed=year<currentYear?total:year>currentYear?0:
+        (Date.UTC(year,now.getMonth(),now.getDate())-Date.UTC(year,0,1))/864e5+1;
+      return {passed,total,text:passed+'/'+total};
+    }
     function renderGoals(){
       renderGoalYearPicker();
       const list=goals.filter(g=>g.year===selectedGoalYear).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
       $('#goalsCount').textContent=list.length+' '+(list.length===1?'goal':'goals');
       if(!list.some(g=>g.id===expandedGoalId))expandedGoalId=null;
-      goalsRail.innerHTML=list.length?list.map(g=>{
+      const calendar=goalYearDays(selectedGoalYear);
+      const dayCircle='<div class="goal-year-disc" role="listitem" aria-label="'+selectedGoalYear+': '+calendar.passed+' of '+calendar.total+' days elapsed" title="'+selectedGoalYear+' · Day '+calendar.passed+' of '+calendar.total+'"><span class="goal-year-numbers">'+calendar.text+'</span></div>';
+      goalsRail.innerHTML=dayCircle+(list.length?list.map(g=>{
         const progress=goalProgress(g),status=goalStatus(g),open=g.id===expandedGoalId;
         const pct=Math.round(progress),style=`--goal-aura:${g.auraColor};--goal-accent:${status.color};--goal-progress:${progress.toFixed(2)}%`;
         return `<div class="goal-pill${open?' goal-open':''}" data-goal-id="${esc(g.id)}" style="${style}" role="listitem">
@@ -2517,7 +2571,7 @@
             <button type="button" class="goal-action-btn" data-goal-action="edit" title="Edit goal" aria-label="Edit ${esc(g.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4.8-.9L19 9a2.1 2.1 0 0 0-3-3L5.7 16.2 4 20Z"/></svg></button>
           </span>
         </div>`;
-      }).join(''):'<p class="goals-empty">No goals for this year yet. Add a milestone to start tracking it.</p>';
+      }).join(''):'<p class="goals-empty">No goals for this year yet. Add a milestone to start tracking it.</p>');
     }
     function openGoalEditor(id=null){
       const g=goals.find(x=>x.id===id);
@@ -2648,6 +2702,55 @@
     const todoRail=$('#todoRail'), todoManagerModal=$('#todoManagerModal'), todoEditModal=$('#todoEditModal');
     let editingTodoId=null, todoTab='active';
     const mobileTodosMQ=window.matchMedia('(max-width:640px)');
+    const completedTodayEl=$('#todoCompletedToday');
+    let expandedTodayTodoId=null;
+    function localDayKey(date=new Date()){
+      return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+    }
+    function completedToday(it,todayKey=localDayKey()){
+      if(!it.completed||it.hidden||!it.completedAt)return false;
+      const completedAt=new Date(it.completedAt);
+      return Number.isFinite(completedAt.getTime())&&localDayKey(completedAt)===todayKey;
+    }
+    function renderCompletedToday(){
+      // This is a visual continuation of today's work, not a separate task state.
+      // The actual completed flag and completion timestamp remain unchanged.
+      const list=todos.filter(it=>completedToday(it)).sort((a,b)=>a.text.length-b.text.length||a.text.localeCompare(b.text));
+      if(!list.some(it=>it.id===expandedTodayTodoId))expandedTodayTodoId=null;
+      completedTodayEl.hidden=!list.length;
+      completedTodayEl.innerHTML=list.length?'<span class="todo-today-caption" aria-hidden="true">✓ Done today</span>'+list.map(it=>{
+        const open=it.id===expandedTodayTodoId;
+        return `<article class="todo-today-chip${open?' is-open':''}" role="listitem" data-todo-id="${esc(it.id)}">
+          <div class="todo-today-head">
+            <span class="todo-today-mark" aria-hidden="true">✓</span>
+            <span class="todo-today-title" title="${esc(it.text)}">${esc(it.text)}</span>
+            <button type="button" class="todo-today-toggle" data-today-action="toggle" aria-expanded="${open}" aria-label="${open?'Minimise':'Expand'} completed to-do ${esc(it.text)}" title="${open?'Minimise':'Expand'}">
+              <svg viewBox="0 0 24 24" aria-hidden="true">${open?'<path d="M9 3v6H3M15 21v-6h6M3 9l6-6m6 12 6 6"/>':'<path d="M8 3H3v5m13 13h5v-5M3 3l6 6m12 12-6-6"/>'}</svg>
+            </button>
+          </div>
+          <div class="todo-today-expanded" ${open?'':'inert'}>
+            <span class="todo-today-detail">Completed today</span>
+            <button type="button" class="todo-icon-btn" data-todo-action="complete" title="Reopen to-do" aria-label="Reopen ${esc(it.text)}">↶</button>
+            ${todoUnpinButton(it)}
+            <button type="button" class="todo-icon-btn todo-star-btn${it.starred?' star-on':''}" data-todo-action="star" title="${it.starred?'Unstar':'Star'}" aria-label="${it.starred?'Unstar':'Star'} ${esc(it.text)}">${it.starred?'★':'☆'}</button>
+            <button type="button" class="todo-icon-btn" data-todo-action="visibility" title="Hide to-do" aria-label="Hide ${esc(it.text)}">◌</button>
+            <button type="button" class="todo-icon-btn" data-todo-action="edit" title="Edit to-do" aria-label="Edit ${esc(it.text)}">✎</button>
+            <button type="button" class="todo-icon-btn" data-todo-action="delete" title="Delete to-do" aria-label="Delete ${esc(it.text)}">×</button>
+          </div>
+        </article>`;
+      }).join(''):'';
+    }
+    completedTodayEl.addEventListener('click',event=>{
+      const button=event.target.closest('button'),article=button?.closest('[data-todo-id]');
+      if(!button||!article)return;
+      const id=article.dataset.todoId;
+      if(button.dataset.todayAction==='toggle'){
+        expandedTodayTodoId=expandedTodayTodoId===id?null:id;
+        renderCompletedToday();
+      }else if(button.dataset.todoAction){
+        requestTodoAction(button.dataset.todoAction,id);
+      }
+    });
     function renderTodos(){
       const active=priorityTodos();
       $('#todoCount').textContent=active.length+' active';
@@ -2664,6 +2767,7 @@
           </div><div class="todo-foot-controls">${todoDragHandle(it)}${todoMobileMoves(it,active)}<button type="button" class="todo-icon-btn" data-todo-action="edit" title="Edit to-do" aria-label="Edit ${esc(it.text)}">✎</button></div>
         </div></article>`).join('') || '<p class="todo-empty">Nothing pending. Add a to-do when you have something to tackle.</p>';
       if(active.length>showcase.length)todoRail.insertAdjacentHTML('beforeend',`<button class="todo-tile" type="button" id="todoMore" style="justify-content:center;align-items:center;color:#c6dbff">+${active.length-showcase.length} more · View all →</button>`);
+      renderCompletedToday();
       $('#todoResetRail').hidden=!todos.some(it=>it.pinned&&Number.isFinite(it.orderIndex));
       if(todoManagerModal.classList.contains('show'))renderTodoManager();
     }
@@ -3029,6 +3133,19 @@
     });
     renderTodos();
     mobileTodosMQ.addEventListener?.('change',renderTodos);
+    // Day boundary is presentation-only. Completed tasks stay in Completed history.
+    let currentLocalDay=localDayKey();
+    function refreshLocalDay(){
+      const now=localDayKey();
+      if(now===currentLocalDay)return;
+      currentLocalDay=now;
+      expandedTodayTodoId=null;
+      renderTodos();
+      renderGoals();
+    }
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLocalDay();});
+    window.addEventListener('pageshow',refreshLocalDay);
+    setInterval(refreshLocalDay,15*1000);
     setInterval(refreshTodoAgeDots,60*1000);
     // Run on load and periodically while the page remains open. Inactive visitors
     // do not trigger maintenance; Firebase cannot delete arrays on a schedule here.
@@ -3187,6 +3304,13 @@
         const decreaseGoal={...increaseGoal,id:'g-weight',mode:'decrease',start:105,target:93,current:99};
         console.assert(goalProgress(increaseGoal)===40,'sales 0 to 25k at 10k is 40 percent');
         console.assert(goalProgress(decreaseGoal)===50,'weight 105 to 93 at 99 is 50 percent');
+        console.assert(goalYearDays(2026,new Date(2027,0,1)).text==='365/365','past non-leap year shows all days');
+        console.assert(goalYearDays(2028,new Date(2027,0,1)).text==='0/366','future leap year shows 0 of 366');
+        console.assert(goalYearDays(2027,new Date(2027,0,1)).text==='1/365','current year begins with day one');
+        console.assert(goalYearDays(2028,new Date(2028,11,31)).text==='366/366','leap year ends on 366 of 366');
+        console.assert(completedToday({completed:true,hidden:false,completedAt:new Date(2027,0,1,9).toISOString()},'2027-01-01'),'completed today is visible');
+        console.assert(!completedToday({completed:true,hidden:false,completedAt:new Date(2027,0,1,9).toISOString()},'2027-01-02'),'yesterday completion leaves active view');
+        console.assert(!completedToday({completed:false,hidden:false,completedAt:new Date(2027,0,1,9).toISOString()},'2027-01-01'),'incomplete task is not compacted');
         console.assert(goalDateDisplay('2027-12-31')==='31-12-2027','goal date display is DD-MM-YYYY');
         console.assert(goalDateFromDisplay('31-12-2027')==='2027-12-31','entered goal date saves as ISO');
         console.assert(goalDateFromDisplay('31-02-2027')===null,'invalid goal calendar date rejected');
