@@ -817,7 +817,7 @@
     .goal-year-disc .goal-year-numbers{font-size:11.5px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 7px #19202e}
     @keyframes goalYearAura{0%,100%{opacity:.42;transform:scale(.98)}55%{opacity:.65;transform:scale(1.035)}}
     /* Done today: adaptive chips, no completion priority, wrapping by available space. */
-    .todo-today-wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin:10px 0 0;padding:3px 1px 8px;min-width:0}
+    .todo-today-wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin:0 0 12px;padding:3px 1px 8px;min-width:0}
     .todo-today-wrap[hidden]{display:none!important}
     .todo-today-caption{display:flex;align-items:center;min-height:38px;font-size:11px;font-weight:700;letter-spacing:.15px;color:#9bb6a9;margin:0 4px 0 0;flex:0 0 auto}
     .todo-today-chip{position:relative;display:flex;align-items:center;flex:0 0 auto;
@@ -843,7 +843,7 @@
     .todo-today-detail{display:none;margin-right:auto;font-size:10px;color:#a8bbaf}
     .todo-today-chip.is-open .todo-today-detail{display:inline}
     .todo-today-toggle:focus-visible,.todo-today-expanded button:focus-visible{outline:2px solid #9fe9c9;outline-offset:2px}
-    @media(max-width:640px){.todo-today-wrap{gap:9px;margin-top:9px}.todo-today-chip.is-open{width:min(345px,100%)}.todo-today-caption{flex-basis:100%;min-height:auto;margin:0 0 -3px}}
+    @media(max-width:640px){.todo-today-wrap{gap:9px;margin:0 0 11px}.todo-today-chip.is-open{width:min(345px,100%)}.todo-today-caption{flex-basis:100%;min-height:auto;margin:0 0 -3px}}
     @media(max-width:355px){.todo-today-chip.is-open{width:100%}.todo-today-expanded .todo-icon-btn{width:30px;height:32px}}
     @media(prefers-reduced-motion:reduce){.goal-year-disc:before{animation:none}.todo-today-chip{transition:none}}
   </style>
@@ -967,8 +967,8 @@
         <div class="section-head"><div><h2 class="section-title" id="todoTitle">To-do list</h2><p class="section-note">Starred first, oldest first · pin to reorder within starred</p></div><span class="section-count" id="todoCount">0 active</span></div>
         <div class="todo-controls"><button class="pill todo-reset-inline" id="todoResetRail" type="button" title="Return to automatic age order" hidden>Reset order</button><button class="pill" id="todoAdd" type="button">+ To-do</button><button class="pill" id="todoViewAll" type="button">View all &amp; history</button></div>
       </div>
-      <div class="todo-rail" id="todoRail" role="list" aria-label="Priority to-dos, scroll horizontally"></div>
       <div class="todo-today-wrap" id="todoCompletedToday" role="list" aria-label="To-dos completed today" hidden></div>
+      <div class="todo-rail" id="todoRail" role="list" aria-label="Priority to-dos, scroll horizontally"></div>
     </section>
     <hr class="separator"/>
     <div class="section-head"><div><h2 class="section-title">Your groups</h2><p class="section-note">Collapsed by default — expand a group when you need its deadlines</p></div><div class="section-actions"><label class="pill group-hide-toggle"><input type="checkbox" id="hideDone" checked>Hide completed</label><button id="addGroup" class="pill" type="button">+ Group</button></div></div>
